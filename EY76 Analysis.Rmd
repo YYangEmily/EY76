@@ -1,0 +1,79 @@
+---
+title: "EY76"
+author: "Emily Yang"
+date: "`r Sys.Date()`"
+output: html_document
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(dplyr)
+library(readxl)
+library(ggplot2)
+
+df <- read_excel("~/Documents/Experiments/12.2.25 EY76.xlsx", 
+    sheet = "Sheet1 (2)")
+```
+
+```{r Lum}
+
+A12 <-aggregate(A12 ~ ID, data = newdf, max)
+C12 <-aggregate(C12 ~ ID, data = newdf, max)
+E12 <-aggregate(E12 ~ ID, data = newdf, max)
+G12 <-aggregate(G12 ~ ID, data = newdf, max)
+A1 <-aggregate(A1 ~ ID, data = newdf, max)
+A3 <-aggregate(A3 ~ ID, data = newdf, max)
+A5 <-aggregate(A5 ~ ID, data = newdf, max)
+A7 <-aggregate(A7 ~ ID, data = newdf, max)
+C1 <-aggregate(C1 ~ ID, data = newdf, max)
+C3 <-aggregate(C3 ~ ID, data = newdf, max)
+C5 <-aggregate(C5 ~ ID, data = newdf, max)
+C7 <-aggregate(C7 ~ ID, data = newdf, max)
+E1 <-aggregate(E1 ~ ID, data = newdf, max)
+E3 <-aggregate(E3 ~ ID, data = newdf, max)
+E5 <-aggregate(E5 ~ ID, data = newdf, max)
+E7 <-aggregate(E7 ~ ID, data = newdf, max)
+G1 <-aggregate(G1 ~ ID, data = newdf, max)
+G3 <-aggregate(G3 ~ ID, data = newdf, max)
+G5 <-aggregate(G5 ~ ID, data = newdf, max)
+G7 <-aggregate(G7 ~ ID, data = newdf, max)
+
+Maxes <- cbind(A12$A12,C12$C12,E12$E12,G12$G12,A1$A1,A3$A3,A5$A5,A7$A7,C1$C1,C3$C3,C5$C5,C7$C7,E1$E1,E3$E3,E5$E5,E7$E7,G1$G1,G3$G3,G5$G5,G7$G7)
+colnames(Maxes) <- c('A12','C12','E12','G12','A1','A3','A5','A7','C1','C3','C5','C7','E1','E3','E5','E7','G1','G3','G5','G7')
+
+Mins<- c(0,10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440,450,460,470,480,490,500,510,520,530,540,550,560,570,580,590,600,610,620,630,640,650,660,670,680,690,700,710,720,730,740,750,760,770,780,790,800,810,820,830,840,850,860,870,880,890,900,910,920,930,940,950) 
+
+h <- cbind(Maxes, Mins)
+h<-as.data.frame(h)
+
+h <- h %>% 
+  mutate_at(c('A12','C12','E12','G12','A1','A3','A5','A7','C1','C3','C5','C7','E1','E3','E5','E7','G1','G5','G7','Mins'), as.numeric)
+
+```
+
+```{r}
+
+p <- ggplot(h, aes(x=Mins)) + 
+  geom_line(aes(y = A1), color="steelblue") + 
+  geom_line(aes(y = A3), color="steelblue") + 
+  geom_line(aes(y = A5), color="steelblue") + 
+  geom_line(aes(y = A7), color="steelblue") +
+  geom_line(aes(y = C1), color="steelblue") +
+  geom_line(aes(y = C3), color="steelblue") +
+  geom_line(aes(y = C5), color="steelblue") +
+  geom_line(aes(y = C7), color="steelblue") + 
+  geom_line(aes(y = E1), color="steelblue") +
+  geom_line(aes(y = E3), color="steelblue") +
+  geom_line(aes(y = E5), color="steelblue") +
+  geom_line(aes(y = G1), color="steelblue") +
+  geom_line(aes(y = G3), color="steelblue") +
+  geom_line(aes(y = G5), color="steelblue") +
+  geom_line(aes(y = G12), color="black") + 
+  geom_line(aes(y = A12), color="black") + 
+  geom_line(aes(y = C12), color="black")+
+  geom_line(aes(y = E12), color="black")+
+labs(title="EY76 OD 1",
+        x ="Time (min)", y = "Luminescence (AU)", color = "Legend")
+p
+#ggsave("EY74OD5.png")
+```
