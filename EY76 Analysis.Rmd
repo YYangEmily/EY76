@@ -75,5 +75,5 @@ p <- ggplot(h, aes(x=Mins)) +
 labs(title="EY76 OD 1",
         x ="Time (min)", y = "Luminescence (AU)", color = "Legend")
 p
-#ggsave("EY74OD5.png")
+#ggsave("EY76.png")
 ```
